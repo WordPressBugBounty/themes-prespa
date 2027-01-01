@@ -12,28 +12,27 @@
 <article id="post-<?php the_ID(); ?>" <?php post_class(); ?> <?php prespa_schema_microdata( 'blogpost' )?>>
 	<header class="entry-header">
 		<?php
+		if ( ! prespa_has_fullwidth_featured_image() ) {
+			prespa_post_thumbnail();
+		}
+		// With a full-width featured image, the breadcrumbs and the title are printed in the page header instead.
+		$prespa_show_title_here = is_singular() && ( ! prespa_has_fullwidth_featured_image() || ! has_post_thumbnail() );
+
 		/**
 		 * prespa_breadcrumbs_hook
 		 * 
 		 * @since 1.0.0
 		 * @hooked prespa_breadcrumbs
 		 */
-		if ( !has_post_thumbnail() ) {
-			do_action( 'prespa_breadcrumbs_hook' );
-		}
-		if ( ! prespa_has_fullwidth_featured_image() ) {
-			prespa_post_thumbnail();
+		if ( $prespa_show_title_here ) {
 			do_action( 'prespa_breadcrumbs_hook' );
 		}
 
 		if ( 'post' === get_post_type() ) :
 			prespa_posted_in( get_theme_mod('show_post_categories', 1) ); 
 		endif;
-		if ( ! prespa_has_fullwidth_featured_image() ) {
-			the_title( '<h1 class="entry-title"' . prespa_schema_microdata( 'entry-title', 0 ) . '>' , '</h1>' );
-		}
 		if ( is_singular() ) :
-			if ( !has_post_thumbnail() ) :
+			if ( $prespa_show_title_here ) :
 				the_title( '<h1 class="entry-title"' . prespa_schema_microdata( 'entry-title', 0 ) . '>' , '</h1>' );
 			endif;
 		else :

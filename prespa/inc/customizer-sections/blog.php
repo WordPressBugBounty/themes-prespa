@@ -54,7 +54,7 @@ function prespa_register_blog_theme_customizer( $wp_customize ) {
 	$wp_customize->add_setting(
 		'show_post_meta_before_post_content',
 		array(
-			'default'           => 'show_post_date,show_post_authors',
+			'default'           => 'show_post_date,show_post_author',
 			'transport' 		=> 'postMessage',
 			'sanitize_callback' => 'sanitize_text_field',
 		)

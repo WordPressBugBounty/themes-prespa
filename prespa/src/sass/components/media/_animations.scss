@@ -29,98 +29,102 @@
   On Scroll animations 
   =========================== */
 
-.p-animation-text-transform {
-	transform: perspective(2000px) rotateX(12deg);
-}
- 
-.p-animation-text-transform.animated {
-	animation-duration: .8s;
-	opacity: 0.25;
-	animation-timing-function: ease-in-out;
-	animation-fill-mode: forwards;
-	transform: perspective(2000px) rotateX(18deg);
-	animation-name: prespa_text_transform;
-}
+// Only for visitors who have not asked for reduced motion. Everyone else sees the blocks in place at once.
+@media (prefers-reduced-motion: no-preference) {
 
-.p-animation-zoom-in {
-	transform: scale3d(0.9, 0.9, 0.9);
-}
-
-.p-animation-zoom-in.animated {
-	animation-duration: .8s;
-	opacity: 0.75;
-	animation-timing-function: ease-in-out;
-	animation-fill-mode: forwards;
-	animation-name: prespa_zoom_in;
-}
-
-// section the right way
-.p-animation-down-up {
-
-	.wp-block-column:nth-child(1) {
-		transform: translateY(-20px);
-		transition: 0.8s all 0.1s;
-		opacity: 0.6;
+	.p-animation-text-transform {
+		transform: perspective(2000px) rotateX(12deg);
 	}
 
-	&.animated {
+	.p-animation-text-transform.animated {
+		animation-duration: .8s;
+		opacity: 0.25;
+		animation-timing-function: ease-in-out;
+		animation-fill-mode: forwards;
+		transform: perspective(2000px) rotateX(18deg);
+		animation-name: prespa_text_transform;
+	}
+
+	.p-animation-zoom-in {
+		transform: scale3d(0.9, 0.9, 0.9);
+	}
+
+	.p-animation-zoom-in.animated {
+		animation-duration: .8s;
+		opacity: 0.75;
+		animation-timing-function: ease-in-out;
+		animation-fill-mode: forwards;
+		animation-name: prespa_zoom_in;
+	}
+
+	// section the right way
+	.p-animation-down-up {
 
 		.wp-block-column:nth-child(1) {
-			transform: translateY(0);
+			transform: translateY(-20px);
+			transition: 0.8s all 0.1s;
+			opacity: 0.6;
+		}
+
+		&.animated {
+
+			.wp-block-column:nth-child(1) {
+				transform: translateY(0);
+				opacity: 1;
+			}
+		}
+
+		.wp-block-column:nth-child(2) {
+			transform: translateY(20px);
+			transition: 0.8s all 0.2s;
+		}
+
+		&.animated {
+
+			.wp-block-column:nth-child(2) {
+				transform: translateY(0);
+			}
+		}
+	}
+
+	.p-animation-text-moveUp {
+		opacity: 0;
+	}
+
+	.p-animation-text-moveUp {
+		&.animated {
+			animation: prespa_text_move_up .8s both;
 			opacity: 1;
 		}
 	}
 
-	.wp-block-column:nth-child(2) {
-		transform: translateY(20px);
-		transition: 0.8s all 0.2s;
-	}
+	@media (min-width:54rem) {
+		.p-animation-move-sideways {
 
-	&.animated {
-
-		.wp-block-column:nth-child(2) {
-			transform: translateY(0);
+		.wp-block-column {
+			transition: 0.45s ease-in-out;
 		}
-	}
-}
 
-.p-animation-text-moveUp {
-	opacity: 0;
-}
+		  .wp-block-column:nth-child(1) {
+			transform: translateX(-2em);
+		  }
 
-.p-animation-text-moveUp {
-	&.animated {
-		animation: prespa_text_move_up .8s both;
-		opacity: 1;
-	}
-}
+		  .wp-block-column:nth-child(2) {
+			transform: translateY(-2em);
+			transition-delay: 0.15s;
+		  }
 
-@media (min-width:54rem) {
-	.p-animation-move-sideways {
+		  .wp-block-column:nth-child(3) {
+			transform: translateX(2em);
+			transition-delay: 0.3s;
+		  }
+		}
 
-	.wp-block-column {
-		transition: 0.45s ease-in-out;
-	}
-	
-	  .wp-block-column:nth-child(1) {
-		transform: translateX(-2em);
-	  }
-	
-	  .wp-block-column:nth-child(2) {
-		transform: translateY(-2em);
-		transition-delay: 0.15s;
-	  }
-	
-	  .wp-block-column:nth-child(3) {
-		transform: translateX(2em);
-		transition-delay: 0.3s;
-	  }
-	}
-	
-	.p-animation-move-sideways.animated {
-	  .wp-block-column {
-		transform: translate(0, 0);
-	  }
+		.p-animation-move-sideways.animated {
+		  .wp-block-column {
+			transform: translate(0, 0);
+		  }
+		}
 	}
 }
 
